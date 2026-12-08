@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
+# Static site: no build step. Copies the site files into _site and publishes them
+# (CLAUDE.md, README and this folder stay out of the published site).
 on:
   push:
-    branches: [main, master]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -19,14 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html styles.css cave.js games.js assets _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build

@@ -1,30 +1,155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/assets/wilderist-favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Wilderist Entertainment — an independent studio making digital and tabletop games. Games worth getting lost in." />
-    <title>Wilderist Entertainment</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilderist Entertainment</title>
+<meta name="description" content="Wilderist Entertainment — an independent studio making digital and tabletop games. Games worth getting lost in.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<!-- Link previews. og:image / og:url must be absolute: update them if the site moves to a new address. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wilderist Entertainment">
+<meta property="og:description" content="An independent studio making digital and tabletop games. Games worth getting lost in.">
+<meta property="og:image" content="https://wilderist.com/assets/thumbnail.jpg">
+<meta property="og:url" content="https://wilderist.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wilderist Entertainment">
+<meta name="twitter:description" content="An independent studio making digital and tabletop games. Games worth getting lost in.">
+<meta name="twitter:image" content="https://wilderist.com/assets/thumbnail.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<!-- Visitor stats (Cloudflare Web Analytics, no cookies, no banner needed). In the Cloudflare dashboard:
+     Analytics & Logs > Web Analytics > Add a site, copy the token and paste it below, then remove the comment marks.
+     (On Cloudflare Pages you can instead switch it on in the project's settings; then this tag isn't needed.)
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE-TOKEN-HERE"}'></script>
+-->
+</head>
+<body>
+<div data-ref="rootRef" class="cv" style="position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);perspective:1300px;-webkit-font-smoothing:antialiased">
 
-    <!-- Open Graph / link preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Wilderist Entertainment" />
-    <meta property="og:description" content="An independent studio making digital and tabletop games. Games worth getting lost in." />
-    <meta property="og:image" content="https://mattrhornct.github.io/wilderist-website/thumbnail.png" />
-    <meta property="og:url" content="https://mattrhornct.github.io/wilderist-website/" />
+  <!-- ===== PARALLAX BACKDROP (unchanged engine; particles differ per look) ===== -->
+  <!-- The diorama is three stacked groups with the same tilt/camera transform (set in cave.js): back (glows +
+       everything deeper than the logo), the logo, and front (planes nearer than the logo). Stacking them in DOM order
+       means the browser never has to depth-sort the logo against the rock, which it got wrong (logo cut off). -->
+  <div data-ref="artRef" class="wv-art" aria-hidden="true">
+    <div data-glow="0" style="position:absolute;left:50%;top:44%;width:760px;height:760px;transform:translate(-50%,-50%) translateZ(-160px);background:radial-gradient(circle, var(--glowcore,rgba(226,188,124,.5)), transparent 60%)"></div>
+    <div data-glow="1" style="position:absolute;left:36%;top:58%;width:560px;height:560px;transform:translate(-50%,-50%) translateZ(-150px);background:radial-gradient(circle, rgba(139,166,192,.42), rgba(139,166,192,0) 64%)"></div>
+    <div data-glow="2" style="position:absolute;left:64%;top:40%;width:560px;height:560px;transform:translate(-50%,-50%) translateZ(-150px);background:radial-gradient(circle, rgba(154,171,107,.4), rgba(154,171,107,0) 64%)"></div>
+    <div data-fx class="wv-fx"></div>
+  </div>
+  <div data-ref="artRef" class="wv-art" aria-hidden="true">
+    <img src="assets/wilderist-mark.png" alt="" class="wv-logo">
+  </div>
+  <div data-ref="artRef" class="wv-art" aria-hidden="true">
+    <div data-fx-front class="wv-fx"></div>
+  </div>
+  <!-- dark veil with the cursor spotlight (lamp). Drawn into a small canvas each frame; see drawLamp() in cave.js -->
+  <canvas data-lamp aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none"></canvas>
+  <div data-scrim style="position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(120% 90% at 50% 40%, rgba(8,11,17,.45), rgba(8,11,17,.85))"></div>
+  <div style="position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(130% 100% at 50% 36%, transparent 55%, rgba(8,11,17,.5) 100%)"></div>
 
-    <!-- Twitter / X card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Wilderist Entertainment" />
-    <meta name="twitter:description" content="An independent studio making digital and tabletop games. Games worth getting lost in." />
-    <meta name="twitter:image" content="https://mattrhornct.github.io/wilderist-website/thumbnail.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,18..72,400;1,18..72,500&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- ===== NAV ===== -->
+  <header class="cv-top">
+    <button data-on-click="goHome" style="display:flex;align-items:center;gap:12px;margin-right:auto" aria-label="Wilderist home">
+      <img src="assets/wilderist-mark.png" alt="" style="height:34px;width:auto">
+      <span class="cv-stencil" style="font-size:22px;letter-spacing:.16em">Wilderist</span>
+    </button>
+    <!-- phones: the nav opens as a full-screen menu from here (see .cv-menubtn in styles.css) -->
+    <button class="cv-menubtn cv-mono" aria-expanded="false" aria-controls="cv-nav"><span class="cv-menubtn__txt">Menu</span><span class="cv-menubtn__ic" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <nav class="cv-rail" id="cv-nav" aria-label="Main">
+    <button data-nav="home" data-on-click="goHome" class="cv-stop"><span class="lbl"><span class="nm">Home</span></span><span class="mk" aria-hidden="true"></span></button>
+    <button data-nav="work" data-on-click="goWork" class="cv-stop"><span class="lbl"><span class="nm">The Work</span></span><span class="mk" aria-hidden="true"></span></button>
+    <button data-nav="studio" data-on-click="goStudio" class="cv-stop"><span class="lbl"><span class="nm">Studio</span></span><span class="mk" aria-hidden="true"></span></button>
+    <button data-nav="contact" data-on-click="goContact" class="cv-stop"><span class="lbl"><span class="nm">Contact</span></span><span class="mk" aria-hidden="true"></span></button>
+  </nav>
+
+  <!-- ===== HOME ===== -->
+  <section data-ref="homeRef" class="wv-scene cv-home" aria-label="Home">
+    <div class="cv-pad" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-left:clamp(20px,5vw,64px);padding-bottom:clamp(36px,7vh,72px)">
+      <div class="cv-mono cv-homekick" style="display:flex;align-items:center;gap:10px;color:var(--accent);margin-bottom:18px;text-shadow:0 0 6px rgba(8,11,17,.9),0 2px 16px rgba(0,0,0,.85)"><span class="cv-lamp"></span>Independent game studio · Toronto</div>
+      <h1 class="cv-stencil" style="font-size:calc(clamp(54px,8.4vw,128px) * var(--hs,1));line-height:.86;margin:0 0 20px;text-shadow:0 6px 40px rgba(0,0,0,.75)">Games worth<br>getting lost in.</h1>
+      <p style="max-width:30em;font-size:clamp(15.5px,1.5vw,18px);line-height:1.6;color:#c9d1ca;margin:0 0 30px;text-shadow:0 2px 18px rgba(0,0,0,.85)">Wilderist Entertainment is an independent studio making digital and tabletop games — built with craft, character, and room to explore.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+        <button data-on-click="goWork" class="cv-btn">See our games <span class="ar" aria-hidden="true">↓</span></button>
+        <button data-on-click="goContact" class="cv-ghost">Get in touch</button>
+      </div>
+      <div class="cv-quick cv-mono" data-games-quick><button data-on-click="goStudio">The studio</button></div>
+      <div class="cv-mono" style="color:rgba(238,242,236,.5);margin-top:18px;font-size:10.5px"><span data-tilt-hint hidden>Tilt your phone to look around&nbsp;&nbsp;·&nbsp;&nbsp;</span><span data-if="descendHint">Scroll to continue ↓</span></div>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section data-ref="workRef" class="wv-scene wv-scroll" aria-label="Work">
+    <div class="cv-pad" style="max-width:1300px;margin:0 auto;padding-top:clamp(116px,15vh,150px);padding-left:clamp(20px,5vw,64px);padding-bottom:80px">
+      <div class="cv-mono" style="color:var(--accent);margin-bottom:14px">Our games</div>
+      <h2 class="cv-stencil" style="font-size:calc(clamp(46px,6.6vw,96px) * var(--hs,1));line-height:.88;margin:0 0 14px">What we're making.</h2>
+      <p style="font-size:17px;line-height:1.6;color:var(--muted);max-width:34em;margin:0 0 40px">Digital and tabletop games from the studio. Pick one to learn more.</p>
+      <div class="cv-filter" data-games-filter role="group" aria-label="Filter games"></div>
+      <!-- Cards are built from games.js -->
+      <div class="cv-games" data-games-grid></div>
+      <span data-if="descendHint"><div class="cv-mono" style="color:rgba(238,242,236,.5);font-size:10.5px;margin-top:44px;text-align:center">Scroll for more ↓</div></span>
+    </div>
+  </section>
+
+  <!-- ===== GAME PAGES: built from games.js and inserted after The Work ===== -->
+
+  <!-- ===== STUDIO ===== -->
+  <section data-ref="studioRef" class="wv-scene wv-scroll" aria-label="Studio">
+    <div class="cv-pad cv-page" style="max-width:1100px">
+      <div class="cv-mono cv-kicker"><span class="cv-lamp"></span>The studio</div>
+      <h2 class="cv-stencil cv-h2">About Wilderist.</h2>
+      <p class="cv-lede">Wilderist Entertainment is an independent game studio building digital and tabletop experiences with a distinct point of view. We make games that reward curiosity — the kind you want to sit with for one more turn.</p>
+
+      <div class="cv-rule cv-split">
+        <div>
+          <h3 class="cv-stencil cv-h3">The company</h3>
+          <dl class="cv-facts">
+            <div><dt class="cv-mono">Founded</dt><dd>2026</dd></div>
+            <div><dt class="cv-mono">Based in</dt><dd>Toronto</dd></div>
+            <div><dt class="cv-mono">Focus</dt><dd>Digital &amp; tabletop</dd></div>
+            <div><dt class="cv-mono">Team</dt><dd>Independent</dd></div>
+          </dl>
+        </div>
+        <div>
+          <p class="cv-prose">Founded in 2026, Wilderist is a small independent studio working across two formats at once: quick, replayable digital games you can pick up in a browser, and tabletop games designed to feel different every time they reach the table.</p>
+          <p class="cv-prose">We build deliberately — prototyping in the open, testing early, and shipping when the work earns it. The aim is a small, coherent catalogue of games with real personality, rather than a long list of titles that all feel the same.</p>
+        </div>
+      </div>
+
+      <div class="cv-rule cv-split cv-split--me">
+        <div class="cv-portrait"><img src="assets/matt-turner.webp" alt="Matt Turner, founder of Wilderist Entertainment" loading="lazy"></div>
+        <div>
+          <h3 class="cv-stencil cv-h3" style="margin-bottom:6px">The founder</h3>
+          <div class="cv-mono" style="color:var(--accent);margin-bottom:18px">Matt Turner · Founder &amp; game designer</div>
+          <p class="cv-prose">I'm the founder and sole developer behind Wilderist. I started the studio to make the kinds of games I most enjoy playing — clever, characterful, and easy to return to — and to take care of every part of that myself, from design and code to art direction.</p>
+          <p class="cv-prose">My background is in software and computer hardware engineering, which is exactly the kind of training that rewards getting things precisely right. Games pulled me in for the opposite reason: the best ones leave room to get a little lost, to follow a system or a story further than you planned to. That tension — building something rigorous enough to trust, loose enough to surprise you — is what Wilderist is built around.</p>
+          <button data-on-click="goContact" class="cv-ghost" style="margin-top:8px">Get in touch <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <span data-if="descendHint"><div class="cv-mono cv-hint">Scroll for more ↓</div></span>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section data-ref="contactRef" class="wv-scene wv-scroll" aria-label="Contact">
+    <div class="cv-pad" style="max-width:1100px;margin:0 auto;padding-top:clamp(120px,16vh,170px);padding-left:clamp(20px,5vw,64px);padding-bottom:80px">
+      <div class="cv-mono" style="color:var(--accent);margin-bottom:14px">Contact</div>
+      <h2 class="cv-stencil" style="font-size:calc(clamp(46px,6.6vw,96px) * var(--hs,1));line-height:.88;margin:0 0 16px">Get in touch.</h2>
+      <p style="font-size:17px;line-height:1.6;color:var(--muted);max-width:30em;margin:0 0 28px">Playtesting, press, collaborations, or just to say hi — we'd love to hear from you.</p>
+      <a data-href="email" style="display:inline-block;font-weight:600;font-size:clamp(22px,3vw,36px);color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px;margin-bottom:40px;overflow-wrap:anywhere">contact@wilderist.com</a>
+      <div class="cv-slab" style="max-width:680px">
+        <a data-href="itchHome" target="_blank" rel="noopener" class="cv-signal"><span class="up" aria-hidden="true">↑</span><span><span class="cv-stencil" style="font-size:calc(24px * var(--hs,1));display:block;line-height:1">itch.io</span><span style="font-size:14px;color:var(--muted)">Play our games &amp; follow releases</span></span><span class="cv-mono" style="color:rgba(238,242,236,.55)">↗</span></a>
+        <a data-href="discord" target="_blank" rel="noopener" class="cv-signal"><span class="up" aria-hidden="true">↑</span><span><span class="cv-stencil" style="font-size:calc(24px * var(--hs,1));display:block;line-height:1">Discord</span><span style="font-size:14px;color:var(--muted)">Join the community — playtests &amp; chat</span></span><span class="cv-mono" style="color:rgba(238,242,236,.55)">↗</span></a>
+        <a data-href="instagram" target="_blank" rel="noopener" class="cv-signal"><span class="up" aria-hidden="true">↑</span><span><span class="cv-stencil" style="font-size:calc(24px * var(--hs,1));display:block;line-height:1">Instagram</span><span style="font-size:14px;color:var(--muted)">Devlogs, sketches &amp; studio life</span></span><span class="cv-mono" style="color:rgba(238,242,236,.55)">↗</span></a>
+      </div>
+      <span data-if="descendHint"><div class="cv-mono" style="color:rgba(238,242,236,.5);font-size:10.5px;margin-top:44px">↑ Scroll up to go back</div></span>
+    </div>
+  </section>
+</div>
+<script src="games.js"></script>
+<script src="cave.js"></script>
+</body>
 </html>

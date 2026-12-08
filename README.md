@@ -1,16 +1,9 @@
-# React + Vite
+# Wilderist Entertainment website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Static site (no build step): `index.html`, `styles.css`, `cave.js`, `games.js`, `assets/`.
+Games are listed in `games.js`. See `CLAUDE.md` for how the 3D cave scene works.
 
-Currently, two official plugins are available:
+Run locally: `python -m http.server 8080` in this folder, then open http://localhost:8080.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Publishing: every push to `master` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+The previous React version of the site is saved under the git tag `july-2026`.
